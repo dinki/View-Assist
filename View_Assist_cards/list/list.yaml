@@ -1,0 +1,18 @@
+type: custom:view-assist-card
+header:
+  elements:
+    - type: weather
+    - type: timers
+      position: right
+layout:
+  columns: 1
+  rows: 1
+  gap: 18
+  type: grid
+widgets:
+  - layout: panel
+    transparency: 15
+    type: todo
+    placement:
+      row: 1
+      column: 3

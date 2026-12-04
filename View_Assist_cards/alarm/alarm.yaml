@@ -1,0 +1,14 @@
+type: custom:view-assist-card
+header:
+  timers:
+    show: false
+    position: right
+layout:
+  type: grid
+  columns: 1
+  rows: 1
+widgets:
+  - transparency: 100
+    type: timers
+background:
+  dim: 60

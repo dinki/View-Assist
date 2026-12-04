@@ -1,0 +1,20 @@
+type: custom:view-assist-card
+widgets:
+  - days: 7
+    type: weather
+header:
+  elements:
+    - position: left
+      tap_action:
+        action: navigate
+        navigation_path: /view-assist-card/clock
+      type: clock
+    - type: timers
+    - type: view_assist_icons
+  height: large
+layout:
+  type: grid
+  columns: 1
+  rows: 1
+background:
+  dim: 70

@@ -1,0 +1,24 @@
+type: custom:view-assist-card
+widgets:
+  - type: card
+    card:
+      type: media-control
+      entity: "{va:config.core.musicplayer_device}"
+      name: ""
+    placement:
+      row: 3
+      column: 2
+      column_span: 2
+header:
+  elements:
+    - type: timers
+      tap_action:
+        action: navigate
+        navigation_path: "{va:config.dashboard.timers}"
+    - type: view_assist_icons
+  overlay: true
+layout:
+  columns: 1
+  rows: 1
+  gap: 0
+  type: grid

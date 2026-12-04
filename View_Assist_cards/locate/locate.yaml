@@ -1,0 +1,40 @@
+type: custom:view-assist-card
+header:
+  elements:
+    - type: weather
+    - type: timers
+      position: right
+  show: false
+layout:
+  rows: 3
+  type: grid
+widgets:
+  - type: card
+    card:
+      type: map
+      entities:
+        - entity: device_tracker.donny_master
+      theme_mode: dark
+    show_border: false
+    placement:
+      row: 1
+      column: 1
+      column_span: 2
+      row_span: 2
+      align: start
+  - type: card
+    card:
+      type: markdown
+      content: |
+        <center>
+
+        # Donny
+        ## 123 Main Street
+        </center>
+    transparency: 5
+    show_border: false
+    placement:
+      row: 3
+      column: 1
+      column_span: 2
+      align: end
