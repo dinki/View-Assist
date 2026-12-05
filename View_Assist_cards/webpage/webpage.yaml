@@ -1,0 +1,17 @@
+type: custom:view-assist-card
+header:
+  elements:
+    - type: weather
+    - type: timers
+      position: right
+  show: false
+layout:
+  type: stack
+widgets:
+  - type: card
+    card:
+      type: iframe
+      url: https://www.home-assistant.io
+      aspect_ratio: 50%
+      hide_background: false
+    show_border: false

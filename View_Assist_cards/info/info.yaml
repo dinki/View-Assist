@@ -1,0 +1,46 @@
+type: custom:view-assist-card
+header:
+  elements:
+    - type: weather
+    - type: timers
+      position: right
+layout:
+  type: stack
+widgets:
+  - type: card
+    card:
+      type: markdown
+      content: >
+        # Lorem Ipsum Dolor Sit Amet
+
+
+        Lorem ipsum dolor sit amet, **consectetur adipiscing elit**, sed do
+        eiusmod tempor incididunt ut *labore et dolore* magna aliqua. For the
+        complete placeholder text sample, please refer to the referenced
+        document.
+
+
+        ## Heading Level 2
+
+
+        Duis aute irure dolor in reprehenderit in voluptate velit esse cillum
+        dolore eu fugiat nulla pariatur.
+
+
+        * **First item:** Excepteur sint occaecat cupidatat non proident.
+
+        * **Second item:** Sunt in culpa qui officia deserunt mollit anim id est
+        laborum.
+
+        * **Third item:** Sed ut perspiciatis unde omnis iste natus error.
+
+
+        ### Heading Level 3
+
+
+        1. Nemo enim ipsam voluptatem quia voluptas sit aspernatur.
+
+        2. Aut odit aut fugit, sed quia consequuntur magni dolores.
+
+        3. Eos qui ratione voluptatem sequi nesciunt.
+    transparency: 10
