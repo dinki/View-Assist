@@ -1,0 +1,16 @@
+type: custom:view-assist-card
+header:
+  elements:
+    - type: weather
+    - type: timers
+      position: right
+  show: false
+layout:
+  type: stack
+widgets:
+  - type: card
+    card:
+      type: custom:teamtracker-card
+      entity: sensor.team_tracker
+      outline: true
+    scale: 175
