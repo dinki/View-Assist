@@ -1,0 +1,33 @@
+type: custom:view-assist-card
+header:
+  elements:
+    - type: weather
+    - type: timers
+      position: right
+  show: false
+layout:
+  type: stack
+widgets:
+  - type: card
+    card:
+      type: picture-elements
+      image: >-
+        data:image/svg+xml;utf8, <svg xmlns='http://www.w3.org/2000/svg'
+        viewBox='0 0 763 365' width='100%' height='100%'> <line x1='41%'
+        y1='13%' x2='41%' y2='91%' stroke='white' stroke-width='0.3%'/> <text
+        x='50%' y='40%' fill='white'
+        style='font-size:7vh;font-weight:700;font-family:Roboto,Arial,sans-serif'>Dryer
+        Status</text> <text x='50%' y='58%' fill='white'
+        style='font-size:7vh;font-family:Roboto,Arial,sans-serif'>Drying
+        Complete</text> <text x='50%' y='71%' fill='white'
+        style='font-size:7vh;font-family:Roboto,Arial,sans-serif'>Time to fold
+        clothes</text> </svg>
+      elements:
+        - type: icon
+          icon: mdi:tumble-dryer
+          style:
+            left: 20%
+            top: 52%
+            color: white
+            --mdc-icon-size: 60vh
+    transparency: 25
