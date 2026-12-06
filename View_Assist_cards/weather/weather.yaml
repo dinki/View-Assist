@@ -1,4 +1,6 @@
 type: custom:view-assist-card
+variables:
+  version: 1.0.0
 widgets:
   - days: 7
     type: weather

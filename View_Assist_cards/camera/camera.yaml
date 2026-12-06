@@ -1,0 +1,22 @@
+type: custom:view-assist-card
+header:
+  elements:
+    - type: weather
+    - type: timers
+      position: right
+  show: false
+layout:
+  type: stack
+widgets:
+  - type: card
+    card:
+      show_state: false
+      show_name: false
+      camera_view: live
+      fit_mode: cover
+      type: picture-entity
+      entity: light.sonoff_awp04l_1
+      image:
+        media_content_id: https://demo.home-assistant.io/stub_config/bedroom.png
+      camera_image: camera.front_camera
+    show_border: false

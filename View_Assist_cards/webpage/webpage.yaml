@@ -1,4 +1,6 @@
 type: custom:view-assist-card
+variables:
+  version: 1.0.0
 header:
   elements:
     - type: weather
@@ -11,7 +13,7 @@ widgets:
   - type: card
     card:
       type: iframe
-      url: https://www.home-assistant.io
+      url: "{va:extra_data.url}"
       aspect_ratio: 50%
       hide_background: false
     show_border: false

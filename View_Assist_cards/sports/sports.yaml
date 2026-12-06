@@ -1,4 +1,6 @@
 type: custom:view-assist-card
+variables:
+  version: 1.0.0
 header:
   elements:
     - type: weather
@@ -11,6 +13,6 @@ widgets:
   - type: card
     card:
       type: custom:teamtracker-card
-      entity: sensor.team_tracker
+      entity: "{va:extra_data.team_tracker}"
       outline: true
     scale: 175

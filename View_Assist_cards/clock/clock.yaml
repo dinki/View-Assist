@@ -1,44 +1,29 @@
 type: custom:view-assist-card
-widgets:
-  - type: clock
-    placement:
-      align: center
+variables:
+  version: 1.0.0
 header:
   elements:
-    - type: weather
-      tap_action:
+    - tap_action:
         action: navigate
-        navigation_path: /view-assist/weather
+        navigation_path: /view-assist-card/weather
+      type: weather
     - type: timers
     - type: view_assist_icons
+  height: large
 background:
   dim: 25
 layout:
   columns: 1
   rows: 1
   type: grid
-alternates:
-  - name: Alt1
-    background:
-      dim: 25
-    header:
-      elements:
-        - type: weather
-          tap_action:
-            action: navigate
-            navigation_path: /view-assist/weather
-        - type: timers
-        - type: view_assist_icons
-    layout:
-      columns: 3
-      rows: 1
-      type: grid
-    widgets:
-      - type: clock
-        placement:
-          column_span: 2
-          align: center
-      - layout: panel
-        show_background: true
-        transparency: 25
-        type: weather
+widgets:
+  - date_format: medium
+    show_ampm: false
+    type: clock
+    placement:
+      align: center
+    time_font_size: 35vw
+    date_font_size: 8vw
+    time_font_weight: bold
+    date_font_weight: light
+    date_spacing: -20vh
