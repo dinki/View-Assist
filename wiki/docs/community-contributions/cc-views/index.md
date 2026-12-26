@@ -17,5 +17,6 @@ These user contributions are supported by the contributors only as they are not 
 | View | Description | Github User | Discord User |
 | ---- | ----------- | ----------- | ------------ |
 | [Clock with movement](clock-with-movement.md) | Screensaver-like clock| jeroenterheerdt, randr | jeroenterheerdt,randr |
+| [Home Tasks](home-tasks.md) | Your Home Tasks to-do list with priorities, due dates, sub-tasks and assigned persons | [L3t4l3s](https://github.com/L3t4l3s) | |
 | [Slideshow](slideshow.md) | Fullscreen photo slideshow with tap-to-pause and details badge | [arcsur](https://github.com/arcsur) | arcsur |
 | [Weather Dynamic](weatherdynamic.md) | Show background image based on current condition| EyeVisionsNL | EyeVisions |
