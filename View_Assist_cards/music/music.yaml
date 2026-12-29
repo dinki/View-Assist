@@ -1,6 +1,21 @@
 type: custom:view-assist-card
 variables:
   version: 1.0.0
+header:
+  elements:
+    - position: left
+      tap_action:
+        action: navigate
+        navigation_path: "{va:config.config.dashboard.home}"
+      type: clock
+    - type: timers
+    - type: view_assist_icons
+  height: large
+layout:
+  columns: 1
+  rows: 1
+  gap: 0
+  type: grid
 widgets:
   - type: card
     card:
@@ -10,17 +25,3 @@ widgets:
     placement:
       row: 3
       column: 2
-      column_span: 2
-header:
-  elements:
-    - type: timers
-      tap_action:
-        action: navigate
-        navigation_path: "{va:config.dashboard.timers}"
-    - type: view_assist_icons
-  overlay: true
-layout:
-  columns: 1
-  rows: 1
-  gap: 0
-  type: grid

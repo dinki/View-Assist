@@ -1,18 +1,58 @@
 type: custom:view-assist-card
 variables:
   version: 1.0.0
+  calendar: "{va:calendar_data.entity_id}"
 header:
   elements:
-    - type: weather
+    - position: left
+      tap_action:
+        action: navigate
+        navigation_path: "{va:config.config.dashboard.home}"
+      type: clock
     - type: timers
-      position: right
-  show: false
+    - type: view_assist_icons
+  height: large
 layout:
-  type: stack
+  type: grid
+  columns: 1
+  rows: 1
 widgets:
   - type: card
     card:
       initial_view: listWeek
       type: calendar
-      entities: "{va:extra_data.calendar}"
+      entities:
+        - "{var:calendar}"
     transparency: 25
+alternates:
+  - name: Calendar Card Pro
+    header:
+      elements:
+        - position: left
+          tap_action:
+            action: navigate
+            navigation_path: "{va:config.config.dashboard.home}"
+          type: clock
+        - type: timers
+        - type: view_assist_icons
+      height: large
+    layout:
+      type: grid
+      columns: 1
+      rows: 1
+    widgets:
+      - type: card
+        card:
+          config_version: 6
+          entities:
+            - "{var:calendar}"
+          start_date: "{va:calendar_data.start_date}"
+          days_to_show: 30
+          show_month: true
+          show_location: false
+          type: custom:calendar-card-pro
+          tap_action:
+            action: overlay
+        transparency: 25
+        show_border: false
+        scale: 135

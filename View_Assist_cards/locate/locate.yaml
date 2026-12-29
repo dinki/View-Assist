@@ -3,40 +3,44 @@ variables:
   version: 1.0.0
 header:
   elements:
-    - type: weather
+    - position: left
+      tap_action:
+        action: navigate
+        navigation_path: "{va:config.config.dashboard.home}"
+      type: clock
     - type: timers
-      position: right
-  show: false
+    - type: view_assist_icons
+  height: large
 layout:
-  rows: 3
   type: grid
 widgets:
   - type: card
     card:
       type: map
+      auto_fit: true
       entities:
-        - entity: device_tracker.donny_master
-      theme_mode: dark
-    show_border: false
+        - entity: "{va:extra_data.locate_data.person}"
+      theme_mode: auto
     placement:
       row: 1
       column: 1
       column_span: 2
-      row_span: 2
-      align: start
+      row_span: 3
+    scale: 100
+    show_border: false
   - type: card
     card:
       type: markdown
       content: |
         <center>
 
-        # Donny
-        ## 123 Main Street
+        # {va:extra_data.locate_data.friendly_name}
+        ## {va:extra_data.locate_data.location_text}
         </center>
-    transparency: 5
-    show_border: false
     placement:
       row: 3
       column: 1
       column_span: 2
       align: end
+    show_border: false
+    transparency: 5

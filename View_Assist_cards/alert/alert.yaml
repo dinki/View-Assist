@@ -3,33 +3,29 @@ variables:
   version: 1.0.0
 header:
   elements:
-    - type: weather
+    - position: left
+      tap_action:
+        action: navigate
+        navigation_path: "{va:config.config.dashboard.home}"
+      type: clock
     - type: timers
-      position: right
-  show: false
+    - type: view_assist_icons
+  height: large
 layout:
-  type: stack
+  columns: 1
+  rows: 1
+  padding: 40
+  type: grid
 widgets:
-  - type: card
-    card:
-      type: picture-elements
-      image: >-
-        data:image/svg+xml;utf8, <svg xmlns='http://www.w3.org/2000/svg'
-        viewBox='0 0 763 365' width='100%' height='100%'> <line x1='41%'
-        y1='13%' x2='41%' y2='91%' stroke='white' stroke-width='0.3%'/> <text
-        x='50%' y='40%' fill='white'
-        style='font-size:7vh;font-weight:700;font-family:Roboto,Arial,sans-serif'>{va:extra_data.alert_data.header}
-        </text> <text x='50%' y='58%' fill='white'
-        style='font-size:7vh;font-family:Roboto,Arial,sans-serif'>{va:extra_data.alert_data.line1}</text>
-        <text x='50%' y='71%' fill='white'
-        style='font-size:7vh;font-family:Roboto,Arial,sans-serif'>{va:extra_data.alert_data.line2}</text>
-        </svg>
-      elements:
-        - type: icon
-          icon: "{va:extra_data.alert_data.icon}"
-          style:
-            left: 20%
-            top: 52%
-            color: white
-            --mdc-icon-size: 60vh
-    transparency: 25
+  - type: alert
+    header: "{va:extra_data.alert_data.header}"
+    icon: "{va:extra_data.alert_data.icon}"
+    icon_color: white
+    lines:
+      - "{va:extra_data.alert_data.line1}"
+      - "{va:extra_data.alert_data.line2}"
+    placement:
+      row: 1
+      column: 3
+      align: center
+    transparency: 15

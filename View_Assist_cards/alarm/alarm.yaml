@@ -2,9 +2,14 @@ type: custom:view-assist-card
 variables:
   version: 1.0.0
 header:
-  timers:
-    show: false
-    position: right
+  elements:
+    - position: left
+      tap_action:
+        action: navigate
+        navigation_path: "{va:config.config.dashboard.home}"
+      type: clock
+    - type: view_assist_icons
+  height: large
 layout:
   type: grid
   columns: 1

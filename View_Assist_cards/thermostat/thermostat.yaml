@@ -1,20 +1,54 @@
 type: custom:view-assist-card
 variables:
   version: 1.0.0
+  thermostats: |-
+    {% set found = {va:climate} %}
+    {% set thermostats = [found] if found is string else found %}
+    {% set count = thermostats | count %}
+    {% set ns = namespace(widgets=[]) %}
+    {% for entity in thermostats %}
+      {% set widget = {
+        "type": "card",
+        "scale": 120 if count == 1 else 100 if count == 2 else 60,
+        "show_border": false,
+        "transparency": 15,
+        "card": {
+          "type": "thermostat",
+          "entity": entity,
+          "show_current_as_primary": false
+        }
+      } %}
+      {% set ns.widgets = ns.widgets + [widget] %}
+    {% endfor %}
+    {{ ns.widgets }}
+  columns: |-
+    {% set found = {va:climate} %}
+    {{ 1 if found is string or found | count == 1 else 2 }}
+  rows: |-
+    {% set found = {va:climate} %}
+    {{ 1 if found is string or found | count <= 2 else 2 }}
 header:
   elements:
-    - type: weather
+    - position: left
+      tap_action:
+        action: navigate
+        navigation_path: "{va:config.config.dashboard.home}"
+      type: clock
     - type: timers
-      position: right
-  show: false
+    - type: view_assist_icons
+  height: large
 layout:
-  type: stack
+  columns: 1
+  rows: 1
+  type: grid
 widgets:
   - type: card
-    card:
-      type: thermostat
-      entity: "{va:climate}"
-      show_current_as_primary: false
-    transparency: 25
-    scale: 200
     show_border: false
+    card:
+      type: custom:view-assist-card
+      layout:
+        type: grid
+        columns: "{var:columns}"
+        rows: "{var:rows}"
+        padding: 0
+      widgets: "{var:thermostats}"

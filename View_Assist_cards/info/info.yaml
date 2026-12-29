@@ -3,15 +3,27 @@ variables:
   version: 1.0.0
 header:
   elements:
-    - type: weather
+    - position: left
+      tap_action:
+        action: navigate
+        navigation_path: "{va:config.config.dashboard.home}"
+      type: clock
     - type: timers
-      position: right
+    - type: view_assist_icons
+  height: large
 layout:
-  type: stack
+  columns: 1
+  rows: 1
+  padding: 32
+  type: grid
 widgets:
-  - type: card
-    card:
-      type: markdown
-      content: |
-        # {va:message}
+  - type: html
+    html: >-
+      <div style="display:none;{va:view_data.title_style}">{va:title}</div><div
+      style="font-size:{va:message_font_size};white-space:pre-line;{va:view_data.message_style}">{va:message}</div><a
+      href="{va:view_data.button_link}"><img src="{va:view_data.button_image}"
+      style="display:none;{va:view_data.button_style}"></a>
+    placement:
+      align: center
+    show_background: true
     transparency: 10

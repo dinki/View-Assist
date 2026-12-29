@@ -1,0 +1,34 @@
+type: custom:view-assist-card
+variables:
+  version: 1.0.0
+  cards: |-
+    {% set ns = namespace(cards=[]) %}
+    {% for entry in {va:intent_entities} %}
+      {% set card = {
+         "type": "button",
+         "entity": entry.entity,
+         "name": {"type": "entity"},
+         "tap_action": {"action": "toggle"},
+         "double_tap_action": {"action": "more-info"}
+      } %}
+      {% set ns.cards = ns.cards + [card] %}
+    {% endfor %}
+    {{ ns.cards }}
+header:
+  elements:
+    - position: left
+      tap_action:
+        action: navigate
+        navigation_path: "{va:config.config.dashboard.home}"
+      type: clock
+    - type: timers
+    - type: view_assist_icons
+  height: large
+layout:
+  columns: 1
+  rows: 1
+  type: grid
+widgets:
+  - type: card_grid
+    card_transparency: 25
+    cards: "{var:cards}"

@@ -9,7 +9,7 @@ header:
     - position: left
       tap_action:
         action: navigate
-        navigation_path: /view-assist-card/clock
+        navigation_path: "{va:config.config.dashboard.home}"
       type: clock
     - type: timers
     - type: view_assist_icons

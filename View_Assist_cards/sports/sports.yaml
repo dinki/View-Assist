@@ -1,14 +1,18 @@
 type: custom:view-assist-card
-variables:
-  version: 1.0.0
 header:
   elements:
-    - type: weather
+    - position: left
+      tap_action:
+        action: navigate
+        navigation_path: "{va:config.config.dashboard.home}"
+      type: clock
     - type: timers
-      position: right
-  show: false
+    - type: view_assist_icons
+  height: large
 layout:
-  type: stack
+  columns: 1
+  rows: 1
+  type: grid
 widgets:
   - type: card
     card:
@@ -16,3 +20,5 @@ widgets:
       entity: "{va:extra_data.team_tracker}"
       outline: true
     scale: 175
+variables:
+  version: 1.0.0
