@@ -1,0 +1,35 @@
+type: custom:view-assist-card
+variables:
+  version: 1.0.0
+  header: |-
+    {% set full = {va:view_data.full_screen} is sameas true %}
+    {% set show = {va:view_data.show_header} %}
+    {% if show is sameas false %}
+      {{ {"overlay": true, "clock": {"show": false}, "weather": {"show": false}, "timers": {"show": false}, "status_icons": {"show": false}, "menu": {"show": false}} }}
+    {% else %}
+      {{ {"overlay": full, "elements": [{"position": "left", "tap_action": {"action": "navigate", "navigation_path": {va:config.config.dashboard.home}}, "type": "clock"}, {"type": "timers"}, {"type": "view_assist_icons"}], "height": "large"} }}
+    {% endif %}
+  padding: |-
+    {% set full = {va:view_data.full_screen} is sameas true %}
+    {% set show = {va:view_data.show_header} %}
+    {{ 0 if full else 12 if show is sameas false else 32 }}
+  content: |-
+    {% set full = {va:view_data.full_screen} is sameas true %}
+    {{ [{"type": "html", "html": {va:message} or "", "placement": {"align": "center"}, "show_background": not full} | combine({} if full else {"transparency": 10})] }}
+layout:
+  type: grid
+  columns: 1
+  rows: 1
+  padding: 0
+widgets:
+  - type: card
+    show_border: false
+    card:
+      type: custom:view-assist-card
+      header: "{var:header}"
+      layout:
+        type: grid
+        columns: 1
+        rows: 1
+        padding: "{var:padding}"
+      widgets: "{var:content}"
