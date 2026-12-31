@@ -17,7 +17,7 @@ widgets:
   - type: card
     card:
       type: custom:teamtracker-card
-      entity: "{va:extra_data.team_tracker}"
+      entity: "{va:view_data.entity}"
       outline: true
     scale: 175
 variables:
