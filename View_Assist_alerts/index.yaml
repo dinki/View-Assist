@@ -1,0 +1,209 @@
+# The alerts that View Assist shows under Browse
+alerts:
+  - format: 1
+    name: doorbell_camera
+    version: 1.0.0
+    author: Dinki
+    category: security
+    devices:
+      doorbell:
+        filter:
+          - domain: event
+          - domain: binary_sensor
+          - domain: button
+          - domain: input_button
+          - domain: input_boolean
+    text:
+      en:
+        name: Doorbell camera
+        description: Shows your door camera when someone rings
+        speech: Someone is at the door
+        devices:
+          doorbell: Which doorbell?
+    alert:
+      kind: camera
+      timeout: 60
+      triggers:
+        - device: doorbell
+          to: 'on'
+
+  - format: 1
+    name: alarm_going_off
+    version: 1.0.0
+    author: Dinki
+    category: security
+    devices:
+      alarm:
+        filter:
+          - domain: alarm_control_panel
+    text:
+      en:
+        name: Alarm going off
+        description: Shows and says that your alarm is going off, until it stops
+        header: Alarm
+        line1: The alarm is going off
+        speech: The alarm is going off
+        devices:
+          alarm: Which alarm?
+    alert:
+      kind: message
+      icon: mdi:shield-alert
+      timeout: 300
+      keep_icon: true
+      urgent: true
+      triggers:
+        - device: alarm
+          to: triggered
+      stop:
+        triggers:
+          - device: alarm
+            from: triggered
+
+  - format: 1
+    name: door_left_open
+    version: 1.0.0
+    author: Dinki
+    category: security
+    devices:
+      door:
+        filter:
+          - domain: binary_sensor
+            device_class:
+              - door
+              - garage_door
+              - opening
+              - window
+    text:
+      en:
+        name: Door left open
+        description: Tells you when a door or gate has been open too long
+        header: Door
+        line1: It is still open
+        speech: A door is still open
+        devices:
+          door: Which door or gate?
+    alert:
+      kind: message
+      icon: mdi:door-open
+      timeout: 30
+      keep_icon: true
+      triggers:
+        - device: door
+          to: 'on'
+          for: 600
+      stop:
+        triggers:
+          - device: door
+            to: 'off'
+
+  - format: 1
+    name: washer_or_dryer_finished
+    version: 1.0.0
+    author: Dinki
+    category: house
+    devices:
+      appliance:
+        filter:
+          - domain: sensor
+          - domain: binary_sensor
+          - domain: select
+          - domain: input_select
+          - domain: input_boolean
+          - domain: switch
+      emptied:
+        filter:
+          - domain: sensor
+          - domain: binary_sensor
+          - domain: input_boolean
+          - domain: switch
+        optional: true
+    text:
+      en:
+        name: Washer or dryer finished
+        description: Says when the load is done, with an icon until you move it
+        header: Laundry
+        line1: The load is done
+        speech: The laundry is done
+        devices:
+          appliance: Which appliance?
+          emptied: What shows that you emptied it? (optional)
+    alert:
+      kind: message
+      icon: mdi:washing-machine
+      timeout: 30
+      keep_icon: true
+      triggers:
+        - device: appliance
+          ask: true
+      stop:
+        triggers:
+          - device: emptied
+            to: 'on'
+            ask: true
+
+  - format: 1
+    name: trash_day
+    version: 1.0.0
+    author: Dinki
+    category: house
+    devices:
+      reminder:
+        filter:
+          - domain: calendar
+          - domain: schedule
+          - domain: binary_sensor
+          - domain: input_boolean
+          - domain: switch
+      done:
+        filter:
+          - domain: binary_sensor
+          - domain: input_boolean
+          - domain: switch
+        optional: true
+    text:
+      en:
+        name: Trash day
+        description: Keeps a trash can icon until the can is at the road
+        speech: It is trash day
+        devices:
+          reminder: What turns on when it is trash day?
+          done: What turns on when the can is at the road? (optional)
+    alert:
+      kind: icon
+      icon: mdi:trash-can
+      triggers:
+        - device: reminder
+          to: 'on'
+      stop:
+        triggers:
+          - device: done
+            to: 'on'
+
+  - format: 1
+    name: internet_down
+    version: 1.0.0
+    author: Dinki
+    category: house
+    devices:
+      internet:
+        filter:
+          - domain: binary_sensor
+            device_class:
+              - connectivity
+    text:
+      en:
+        name: Internet is down
+        description: Shows an icon while the internet is not working
+        devices:
+          internet: Which internet sensor?
+    alert:
+      kind: icon
+      icon: mdi:wifi-off
+      triggers:
+        - device: internet
+          to: 'off'
+          for: 60
+      stop:
+        triggers:
+          - device: internet
+            to: 'on'
